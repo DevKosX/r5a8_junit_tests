@@ -1,29 +1,31 @@
 package r5a08_findmyword;
-
+import java.util.Arrays;
 public class Score {
 
     private final String correct;
-    private int position;
-    private Letter result = Letter.INCORRECT;
+    private Letter[] results;
 
 
     public Score(String correct) {
         this.correct=correct;
+        this.results = new Letter[correct.length()];
+        Arrays.fill(this.results, Letter.INCORRECT);
     }
 
     public Letter letter(int i){
-        return result;
+        return results[i];
     }
 
     public void assess(int position, String attempt){
         char attemptChar = attempt.charAt(position);
         if (isCorrectLetter(position, attempt)){
-            result = Letter.CORRECT;
+            results[position]= Letter.CORRECT;
         } else if (isPartiallyCorrect(attemptChar)) {
-            result = Letter.PART_CORRECT;
+            results[position] = Letter.PART_CORRECT;
         } else {
-            result = Letter.INCORRECT;
+            results[position] = Letter.INCORRECT;
         }
+
     }
 
     private boolean isCorrectLetter(int position, String attempt){

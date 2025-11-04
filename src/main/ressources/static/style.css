@@ -1,0 +1,86 @@
+/* Variables de couleur */
+:root {
+    --couleur-fond: #121213;
+    --couleur-case-vide: #121213;
+    --couleur-case-absent: #3a3a3c;
+    --couleur-case-present: #f3c237; /* Jaune/Ocre */
+    --couleur-case-correct: #3aa373; /* Vert */
+    --couleur-texte: #FFFFFF;
+    --bordure-vide: #3a3a3c;
+    --bordure-remplie: #565758;
+}
+
+body {
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column; /* Aligne le titre et la grille verticalement */
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 10px;
+}
+
+h1 {
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* --- La Grille --- */
+#grid-container {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr); /* 6 lignes */
+    gap: 5px; /* Espace entre les lignes */
+    width: 320px;
+    height: 380px;
+    box-sizing: border-box;
+}
+
+.grid-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 colonnes */
+    gap: 5px; /* Espace entre les cases */
+}
+
+.tile {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--couleur-texte);
+    font-size: 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+
+    border: 2px solid var(--bordure-vide);
+    box-sizing: border-box; /* Assure que la bordure est incluse dans la taille */
+}
+
+/* --- États des cases (gérés par JS) --- */
+
+/* Case en cours de saisie */
+.tile.typing {
+    border-color: var(--bordure-remplie);
+}
+
+/* Lettre absente (gris foncé) */
+.tile.absent {
+    background-color: var(--couleur-case-absent);
+    border-color: var(--couleur-case-absent);
+}
+
+/* Lettre présente (jaune) */
+.tile.present {
+    background-color: var(--couleur-case-present);
+    border-color: var(--couleur-case-present);
+}
+
+/* Lettre correcte (vert) */
+.tile.correct {
+    background-color: var(--couleur-case-correct);
+    border-color: var(--couleur-case-correct);
+}
